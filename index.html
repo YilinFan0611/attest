@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TikTok LIVE Campaign Template Finder</title>
+<style>
+  :root {
+    --primary-blue: #0b63ff;
+    --primary-blue-dark: #0052e6;
+    --dark-sidebar: #020818;
+    --text-main: #111827;
+    --text-secondary: #6b7280;
+    --border: #d9dde7;
+    --border-light: #eef0f4;
+    --panel-bg: #ffffff;
+    --page-bg: #f7f8fb;
+    --success: #19a957;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ============ LAYOUT ============ */
+  .app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar {
+    width: 260px;
+    background: var(--dark-sidebar);
+    color: #fff;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+  }
+
+  .logo-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 36px;
+    padding: 0 6px;
+  }
+
+  .logo-img {
+    width: 150px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .logo-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.2px;
+    padding-left: 2px;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+  }
+  .nav-item:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.04); }
+  .nav-item.active {
+    background: var(--primary-blue);
+    color: #fff;
+  }
+  .nav-item svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+  }
+
+  .user-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 16px;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+  }
+  .user-info { line-height: 1.25; min-width: 0; }
+  .user-info .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .user-info .role {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ============ MAIN ============ */
+  .main {
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .breadcrumb .sep { margin: 0 6px; color: #b6bcc7; }
+  .breadcrumb .current { color: var(--text-main); font-weight: 500; }
+
+  h1.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.3px;
+  }
+  .page-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.55;
+  }
+
+  .search-wrap {
+    position: relative;
+    width: 320px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #98a0ad;
+  }
+  .search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 40px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    font-family: inherit;
+  }
+  .search-input::placeholder { color: #98a0ad; }
+  .search-input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(11, 99, 255, 0.12);
+  }
+
+  /* ============ COLUMNS ============ */
+  .columns {
+    display: grid;
+    grid-template-columns: 300px minmax(520px, 1fr) 340px;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Generic Panel */
+  .panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  }
+
+  /* ============ FILTER PANEL ============ */
+  #filterPanel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    overflow: hidden;
+  }
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+  }
+  .filter-header h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .reset-btn {
+    background: none;
+    border: none;
+    color: var(--primary-blue);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-family: inherit;
+  }
+  .reset-btn:hover { background: rgba(11, 99, 255, 0.08); }
+
+  .filter-groups {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-right: -4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .filter-groups::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+  .filter-group { margin-bottom: 12px; }
+  .filter-group:last-of-type { margin-bottom: 4px; }
+
+  .filter-group .group-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+
+  .filter-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .filter-option .left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-main);
+  }
+  .filter-option input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #c5cad4;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0;
+    position: relative;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .filter-option input[type="checkbox"]:checked {
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+  }
+  .filter-option input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 4px;
+    width: 4px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .filter-option:hover .left { color: var(--primary-blue); }
+  .filter-option .count {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: #f1f3f8;
+    padding: 1px 8px;
+    border-radius: 10px;
+    min-width: 22px;
+    text-align: center;
+  }
+
+  .apply-btn {
+    width: 100%;
+    height: 40px;
+    background: var(--primary-blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+  .apply-btn:hover { background: var(--primary-blue-dark); }
+
+  .filter-footer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* ============ TEMPLATE COLUMN ============ */
+  .templates-col {
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .templates-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+  .templates-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .results-pill {
+    background: #eef3ff;
+    color: var(--primary-blue);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  .cards-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 2px 8px 8px 2px;
+    margin-right: -4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .cards-list::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+  /* ============ CARD ============ */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    position: relative;
+  }
+  .card:hover {
+    border-color: #b6c4e0;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+  }
+  .card.selected {
+    border: 2px solid var(--primary-blue);
+    padding: 15px;
+    box-shadow: 0 4px 14px rgba(11, 99, 255, 0.10);
+  }
+
+  .card-img {
+    width: 110px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: #eef0f4;
+  }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+  .best-pill {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0 0 12px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .meta-box {
+    flex: 1;
+    background: #f7f8fb;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .meta-box .label {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .meta-box .val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .card-match-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .match-area { flex: 1; min-width: 0; }
+  .match-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+  }
+  .progress {
+    height: 6px;
+    background: #eef0f4;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary-blue);
+    border-radius: 3px;
+    transition: width 0.4s;
+  }
+  .use-btn {
+    background: var(--primary-blue);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .use-btn:hover { background: var(--primary-blue-dark); }
+
+  /* ============ EMPTY STATE ============ */
+  .empty-state {
+    background: #fff;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+  .empty-state .title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+  .empty-state .sub { font-size: 13px; }
+
+  /* ============ OVERVIEW PANEL ============ */
+  .overview-col {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .overview-panel {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .overview-panel::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .overview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .overview-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .close-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 18px;
+    background: none;
+    border: none;
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+  .close-icon:hover { background: var(--border-light); }
+
+  .overview-img {
+    width: 120px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #eef0f4;
+    margin: 0 auto 12px;
+    display: block;
+  }
+
+  .match-pill {
+    display: inline-block;
+    background: #e8f1ff;
+    color: var(--primary-blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+
+  .ov-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+
+  .ov-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    background: #f1f3f8;
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-weight: 500;
+  }
+
+  .ov-section { margin-bottom: 12px; }
+  .ov-section .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  .ov-section .text {
+    font-size: 12.5px;
+    color: var(--text-main);
+    line-height: 1.45;
+  }
+
+  .ov-stats {
+    background: #f7f8fb;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .ov-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    font-size: 12.5px;
+  }
+  .ov-stat-row .k { color: var(--text-secondary); }
+  .ov-stat-row .v { color: var(--text-main); font-weight: 600; }
+
+  .strengths-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .strengths-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .strengths-list li svg {
+    width: 14px;
+    height: 14px;
+    color: var(--success);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .use-this-btn {
+    width: 100%;
+    height: 40px;
+    background: var(--primary-blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .use-this-btn:hover { background: var(--primary-blue-dark); }
+
+  .preview-link {
+    width: 100%;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    height: 36px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .preview-link:hover {
+    background: var(--border-light);
+    border-color: #c5cad4;
+  }
+
+  .overview-empty {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-secondary);
+  }
+  .overview-empty .title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+  .overview-empty .sub { font-size: 12.5px; }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #111827;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 1000;
+    max-width: 90vw;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ============ MODAL ============ */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 24, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 420px;
+    width: 92%;
+    max-height: 90vh;
+    overflow: auto;
+    position: relative;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(0,0,0,0.05);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.1); }
+  .modal-img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    background: #eef0f4;
+    max-height: 60vh;
+    object-fit: contain;
+  }
+  .modal h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="logo-block">
+      <img class="logo-img" src="image-reference/tiktok-live-logo.png" alt="TikTok LIVE" />
+      <div class="logo-sub">Campaign Center</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12 12 3l9 9M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+        Campaigns
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18M7 14l4-4 4 4 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Data Center
+      </div>
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.2a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.2a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Setting
+      </div>
+    </nav>
+
+    <div class="user-block">
+      <img class="avatar" src="image-reference/avatar.png" alt="Aisha Al-Khaled" />
+      <div class="user-info">
+        <div class="name">Aisha Al-Khaled</div>
+        <div class="role">MENA Operator</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <div class="top-row">
+      <div>
+        <div class="breadcrumb">
+          Campaigns <span class="sep">/</span> <span class="current">Templates</span>
+        </div>
+        <h1 class="page-title">Campaign Template Finder</h1>
+        <div class="page-sub">Select your campaign goal and gameplay needs. We'll recommend the most suitable LIVE campaign templates for fast setup.</div>
+      </div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search template name or keyword" />
+      </div>
+    </div>
+
+    <div class="columns">
+
+      <!-- FILTER PANEL -->
+      <aside class="panel" id="filterPanel">
+        <div class="filter-header">
+          <h2>Filter Templates</h2>
+          <button class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="filter-groups">
+          <div class="filter-group" data-group="goal">
+            <div class="group-title">Campaign Goal</div>
+          </div>
+          <div class="filter-group" data-group="audience">
+            <div class="group-title">Audience Type</div>
+          </div>
+          <div class="filter-group" data-group="duration">
+            <div class="group-title">Event Duration</div>
+          </div>
+          <div class="filter-group" data-group="difficulty">
+            <div class="group-title">Setup Difficulty</div>
+          </div>
+        </div>
+
+        <button class="apply-btn" id="applyBtn">Apply Filters</button>
+        <div class="filter-footer" id="filterFooter">Showing 7 templates</div>
+      </aside>
+
+      <!-- TEMPLATE CARDS -->
+      <section class="templates-col">
+        <div class="templates-header">
+          <h2>Recommended Templates</h2>
+          <span class="results-pill" id="resultsPill">7 results</span>
+        </div>
+        <div class="cards-list" id="cardsList"></div>
+      </section>
+
+      <!-- OVERVIEW PANEL -->
+      <aside class="overview-col">
+        <div class="overview-panel" id="overviewPanel"></div>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Modal -->
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <img id="modalImg" class="modal-img" src="" alt="" />
+    <h3 id="modalTitle"></h3>
+  </div>
+</div>
+
+<script>
+  // ============ DATA ============
+  const templates = [
+    {
+      id: 1,
+      image: "image-reference/img-template-1.png",
+      name: "Revenue Boost Mission Template",
+      goal: "Boost Revenue",
+      audience: "Experienced Anchors",
+      duration: "4-7 Days",
+      difficulty: "Easy",
+      regions: ["Global", "MENA", "SEA"],
+      matchScore: 92,
+      bestFor: "Best for short-term campaigns that aim to increase gifting revenue through anchor motivation.",
+      description:
+        "A short-term campaign template designed to motivate experienced anchors to complete revenue-focused missions and compete for ranking rewards.",
+      strengths: ["Fast setup", "Clear revenue goal", "Strong anchor motivation"],
+      keywords: ["revenue", "boost", "gifting", "mission", "anchor motivation", "ranking", "short-term campaign"]
+    },
+    {
+      id: 2,
+      image: "image-reference/img-template-2.png",
+      name: "Engagement Surge Template",
+      goal: "Increase Engagement",
+      audience: "Mass Audience",
+      duration: "4-7 Days",
+      difficulty: "Medium",
+      regions: ["Global", "LATAM", "SEA"],
+      matchScore: 86,
+      bestFor: "Best for campaigns that need higher audience participation and more active live interaction.",
+      description:
+        "A short-term campaign template designed to increase audience participation through interactive tasks, live ranking moments, and simple reward-driven actions.",
+      strengths: ["Broad audience participation", "Simple interaction flow", "Good for community activity"],
+      keywords: ["engagement", "audience", "interaction", "participation", "community", "activity"]
+    },
+    {
+      id: 3,
+      image: "image-reference/img-template-3.png",
+      name: "Creator Ranking Template",
+      goal: "Boost Revenue",
+      audience: "Experienced Anchors",
+      duration: "1-3 Days",
+      difficulty: "Easy",
+      regions: ["Global", "MENA", "LATAM"],
+      matchScore: 84,
+      bestFor: "Best for quick ranking events that highlight top creators and encourage short-term performance growth.",
+      description:
+        "A fast-paced ranking campaign template designed to highlight top-performing anchors and encourage competitive participation within a short event period.",
+      strengths: ["Fast to launch", "Clear ranking goal", "Strong exposure incentive"],
+      keywords: ["creator ranking", "flash campaign", "revenue", "exposure", "short-term", "top creators"]
+    },
+    {
+      id: 4,
+      image: "image-reference/img-template-4.png",
+      name: "Seasonal Festival Template",
+      goal: "Seasonal Event",
+      audience: "Mass Audience",
+      duration: "7-14 Days",
+      difficulty: "Medium",
+      regions: ["Global", "SEA", "MENA"],
+      matchScore: 81,
+      bestFor: "Best for holiday events, seasonal celebrations, and large-scale themed campaign moments.",
+      description:
+        "A themed campaign template designed for holiday events, seasonal celebrations, and large-scale audience participation with a clear festive atmosphere.",
+      strengths: ["Strong visual theme", "Easy to promote", "Suitable for mass events"],
+      keywords: ["seasonal", "festival", "holiday", "celebration", "themed campaign", "mass audience"]
+    },
+    {
+      id: 5,
+      image: "image-reference/img-template-5.png",
+      name: "New Anchor Growth Template",
+      goal: "Grow New Anchor",
+      audience: "New Anchors",
+      duration: "7-14 Days",
+      difficulty: "Easy",
+      regions: ["MENA", "USCA", "EU"],
+      matchScore: 79,
+      bestFor: "Best for activating newly onboarded anchors and helping them gain early exposure.",
+      description:
+        "A beginner-friendly campaign template designed to help new anchors complete starter goals, gain early exposure, and build confidence through guided participation.",
+      strengths: ["Clear onboarding purpose", "Low setup complexity", "Good for early-stage growth"],
+      keywords: ["new anchor", "growth", "activation", "beginner", "onboarding", "exposure"]
+    },
+    {
+      id: 6,
+      image: "image-reference/img-template-6.png",
+      name: "Retention Loop Template",
+      goal: "Improve Retention",
+      audience: "Low-Active Users",
+      duration: "2 Weeks +",
+      difficulty: "Medium",
+      regions: ["Global", "EU", "USCA"],
+      matchScore: 77,
+      bestFor: "Best for bringing low-active users back through repeated participation and progressive goals.",
+      description:
+        "A longer campaign template designed to bring low-active users back through repeated participation, progressive goals, and continuous activity reminders.",
+      strengths: ["Good for longer campaigns", "Encourages repeat visits", "Useful for reactivation"],
+      keywords: ["retention", "repeat participation", "low-active users", "long-term", "return visits", "reactivation"]
+    },
+    {
+      id: 7,
+      image: "image-reference/img-template-7.png",
+      name: "Team Battle Challenge Template",
+      goal: "Increase Engagement",
+      audience: "Experienced Anchors",
+      duration: "4-7 Days",
+      difficulty: "Hard",
+      regions: ["Global", "SEA", "LATAM"],
+      matchScore: 74,
+      bestFor: "Best for competitive campaigns that use team-based participation to drive stronger engagement.",
+      description:
+        "A competitive campaign template designed to drive stronger engagement by grouping experienced anchors into teams and encouraging challenge-based participation.",
+      strengths: ["High excitement", "Strong competition", "Good for team events"],
+      keywords: ["team battle", "competition", "challenge", "engagement", "ranking", "team"]
+    }
+  ];
+
+  // ============ FILTER DEFINITIONS ============
+  const filterDefs = {
+    goal: {
+      field: "goal",
+      options: ["Boost Revenue", "Increase Engagement", "Grow New Anchor", "Improve Retention", "Seasonal Event"]
+    },
+    audience: {
+      field: "audience",
+      options: ["New Anchors", "Experienced Anchors", "Mass Audience", "Low-Active Users"]
+    },
+    duration: {
+      field: "duration",
+      options: ["1-3 Days", "4-7 Days", "7-14 Days", "2 Weeks +"]
+    },
+    difficulty: {
+      field: "difficulty",
+      options: ["Easy", "Medium", "Hard"]
+    }
+  };
+
+  // ============ STATE ============
+  let visibleTemplates = [...templates];
+  let selectedTemplateId = 1;
+  // Pending (UI) filter selections — not applied until Apply is clicked
+  let pendingFilters = { goal: [], audience: [], duration: [], difficulty: [] };
+  // Currently applied filters
+  let appliedFilters = { goal: [], audience: [], duration: [], difficulty: [] };
+  let searchQuery = "";
+
+  // ============ DOM REFS ============
+  const cardsList = document.getElementById("cardsList");
+  const resultsPill = document.getElementById("resultsPill");
+  const filterFooter = document.getElementById("filterFooter");
+  const overviewPanel = document.getElementById("overviewPanel");
+  const searchInput = document.getElementById("searchInput");
+  const toastEl = document.getElementById("toast");
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalImg = document.getElementById("modalImg");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalClose = document.getElementById("modalClose");
+
+  // ============ BUILD FILTER UI ============
+  function buildFilters() {
+    Object.entries(filterDefs).forEach(([groupKey, def]) => {
+      const groupEl = document.querySelector(`.filter-group[data-group="${groupKey}"]`);
+      def.options.forEach((opt) => {
+        const count = templates.filter((t) => t[def.field] === opt).length;
+        const label = document.createElement("label");
+        label.className = "filter-option";
+        label.innerHTML = `
+          <span class="left">
+            <input type="checkbox" data-group="${groupKey}" data-value="${opt}" />
+            <span>${opt}</span>
+          </span>
+          <span class="count">${count}</span>
+        `;
+        groupEl.appendChild(label);
+      });
+    });
+
+    // Track pending filter changes (do not apply until Apply click)
+    document.querySelectorAll('input[type="checkbox"][data-group]').forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const g = cb.dataset.group;
+        const v = cb.dataset.value;
+        if (cb.checked) {
+          if (!pendingFilters[g].includes(v)) pendingFilters[g].push(v);
+        } else {
+          pendingFilters[g] = pendingFilters[g].filter((x) => x !== v);
+        }
+      });
+    });
+  }
+
+  // ============ FILTER + SEARCH LOGIC ============
+  function computeVisible() {
+    const q = searchQuery.trim().toLowerCase();
+
+    return templates.filter((t) => {
+      // AND across groups; OR within group
+      for (const [groupKey, def] of Object.entries(filterDefs)) {
+        const sel = appliedFilters[groupKey];
+        if (sel.length > 0 && !sel.includes(t[def.field])) return false;
+      }
+
+      // Search match
+      if (q) {
+        const haystack = [
+          t.name,
+          t.goal,
+          t.audience,
+          t.duration,
+          t.difficulty,
+          t.description,
+          t.bestFor,
+          ...(t.regions || []),
+          ...(t.keywords || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    });
+  }
+
+  // ============ RENDER CARDS ============
+  function renderCards() {
+    visibleTemplates = computeVisible();
+
+    // Determine best-match template among visible (highest matchScore)
+    const bestId = visibleTemplates.length
+      ? visibleTemplates.reduce((a, b) => (a.matchScore >= b.matchScore ? a : b)).id
+      : null;
+
+    // If current selection isn't visible, switch to best match
+    if (!visibleTemplates.some((t) => t.id === selectedTemplateId)) {
+      selectedTemplateId = bestId;
+    }
+
+    // Update counts
+    const count = visibleTemplates.length;
+    resultsPill.textContent = `${count} result${count === 1 ? "" : "s"}`;
+    filterFooter.textContent = `Showing ${count} template${count === 1 ? "" : "s"}`;
+
+    // Render
+    cardsList.innerHTML = "";
+
+    if (count === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML = `
+        <div class="title">No templates found.</div>
+        <div class="sub">Try adjusting your filters or search keyword.</div>
+      `;
+      cardsList.appendChild(empty);
+      renderOverview();
+      return;
+    }
+
+    visibleTemplates.forEach((t) => {
+      const isSelected = t.id === selectedTemplateId;
+      const isBest = t.id === bestId;
+
+      const card = document.createElement("div");
+      card.className = "card" + (isSelected ? " selected" : "");
+      card.dataset.id = t.id;
+      card.innerHTML = `
+        <img class="card-img" src="${t.image}" alt="${t.name}" />
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3 class="card-title">${t.name}</h3>
+            ${isBest ? '<span class="best-pill">Best Match</span>' : ""}
+          </div>
+          <p class="card-desc">${t.description}</p>
+          <div class="card-meta">
+            <div class="meta-box">
+              <div class="label">Duration</div>
+              <div class="val">${t.duration}</div>
+            </div>
+            <div class="meta-box">
+              <div class="label">Difficulty</div>
+              <div class="val">${t.difficulty}</div>
+            </div>
+          </div>
+          <div class="card-match-row">
+            <div class="match-area">
+              <div class="match-label">${t.matchScore}% Match</div>
+              <div class="progress"><div class="progress-fill" style="width:${t.matchScore}%"></div></div>
+            </div>
+            <button class="use-btn" data-use-id="${t.id}">Use Template</button>
+          </div>
+        </div>
+      `;
+      cardsList.appendChild(card);
+    });
+
+    // Bind clicks
+    cardsList.querySelectorAll(".card").forEach((cardEl) => {
+      cardEl.addEventListener("click", (e) => {
+        if (e.target.closest(".use-btn")) return;
+        selectedTemplateId = parseInt(cardEl.dataset.id, 10);
+        renderCards();
+      });
+    });
+    cardsList.querySelectorAll(".use-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = parseInt(btn.dataset.useId, 10);
+        const tmpl = templates.find((t) => t.id === id);
+        showToast(`${tmpl.name} selected. Continue to campaign setup.`);
+      });
+    });
+
+    renderOverview();
+  }
+
+  // ============ RENDER OVERVIEW ============
+  function renderOverview() {
+    if (!selectedTemplateId || visibleTemplates.length === 0) {
+      overviewPanel.innerHTML = `
+        <div class="overview-head">
+          <h3>Template Overview</h3>
+          <button class="close-icon" aria-label="Close">&times;</button>
+        </div>
+        <div class="overview-empty">
+          <div class="title">No template selected.</div>
+          <div class="sub">Adjust filters to view template details.</div>
+        </div>
+      `;
+      return;
+    }
+
+    const t = templates.find((x) => x.id === selectedTemplateId);
+    if (!t) return;
+
+    overviewPanel.innerHTML = `
+      <div class="overview-head">
+        <h3>Template Overview</h3>
+        <button class="close-icon" aria-label="Close">&times;</button>
+      </div>
+      <img class="overview-img" src="${t.image}" alt="${t.name}" />
+      <div class="match-pill">${t.matchScore}% Match</div>
+      <h2 class="ov-title">${t.name}</h2>
+      <div class="ov-tags">
+        <span class="tag">${t.goal}</span>
+        <span class="tag">${t.audience}</span>
+      </div>
+
+      <div class="ov-section">
+        <div class="label">Best For</div>
+        <div class="text">${t.bestFor}</div>
+      </div>
+
+      <div class="ov-stats">
+        <div class="ov-stat-row"><span class="k">Duration</span><span class="v">${t.duration}</span></div>
+        <div class="ov-stat-row"><span class="k">Difficulty</span><span class="v">${t.difficulty}</span></div>
+        <div class="ov-stat-row"><span class="k">Region</span><span class="v">${t.regions.join(", ")}</span></div>
+      </div>
+
+      <div class="ov-section">
+        <div class="label">Key Strengths</div>
+        <ul class="strengths-list">
+          ${t.strengths
+            .map(
+              (s) => `
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>${s}</span>
+            </li>`
+            )
+            .join("")}
+        </ul>
+      </div>
+
+      <button class="use-this-btn" id="useThisBtn">Use This Template</button>
+      <button class="preview-link" id="previewBtn">Preview Full Template</button>
+    `;
+
+    document.getElementById("useThisBtn").addEventListener("click", () => {
+      showToast(`${t.name} selected. Continue to campaign setup.`);
+    });
+    document.getElementById("previewBtn").addEventListener("click", () => {
+      openModal(t);
+    });
+  }
+
+  // ============ APPLY / RESET ============
+  function applyFilters() {
+    appliedFilters = {
+      goal: [...pendingFilters.goal],
+      audience: [...pendingFilters.audience],
+      duration: [...pendingFilters.duration],
+      difficulty: [...pendingFilters.difficulty]
+    };
+    renderCards();
+  }
+
+  function resetAll() {
+    pendingFilters = { goal: [], audience: [], duration: [], difficulty: [] };
+    appliedFilters = { goal: [], audience: [], duration: [], difficulty: [] };
+    document.querySelectorAll('input[type="checkbox"][data-group]').forEach((cb) => (cb.checked = false));
+    searchInput.value = "";
+    searchQuery = "";
+    selectedTemplateId = 1; // Revenue Boost — also highest match
+    renderCards();
+  }
+
+  // ============ TOAST ============
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  // ============ MODAL ============
+  function openModal(t) {
+    modalImg.src = t.image;
+    modalImg.alt = t.name;
+    modalTitle.textContent = t.name;
+    modalBackdrop.classList.add("show");
+  }
+  function closeModal() {
+    modalBackdrop.classList.remove("show");
+  }
+  modalClose.addEventListener("click", closeModal);
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  // ============ BIND CONTROLS ============
+  document.getElementById("applyBtn").addEventListener("click", applyFilters);
+  document.getElementById("resetBtn").addEventListener("click", resetAll);
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value;
+    renderCards();
+  });
+
+  // ============ INIT ============
+  buildFilters();
+  renderCards();
+</script>
+
+</body>
+</html>
